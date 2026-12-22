@@ -1,0 +1,53 @@
+:root {
+  color-scheme: dark;
+  --bg: #001946;
+  --green: #00d68f;
+  --red: #ff5468;
+  --mint: #78f8de;
+  --peach: #ff9960;
+  --text: #ffffff;
+  --text-muted: rgb(255 255 255 / 0.62);
+  --text-dim: rgb(255 255 255 / 0.55);
+  --ring: rgb(255 255 255 / 0.22);
+  --hairline: rgb(255 255 255 / 0.16);
+  --green-glow: 0 0 12px 1px rgb(0 214 143 / 0.6);
+  --red-glow: 0 0 12px 1px rgb(255 84 104 / 0.55);
+  --today-tint: rgb(120 248 222 / 0.08);
+  --today-outline: rgb(120 248 222 / 0.45);
+  --transition: 180ms ease-out;
+  font-family: "Mulish", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  overscroll-behavior: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0s;
+  }
+}

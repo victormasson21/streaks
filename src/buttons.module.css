@@ -1,0 +1,51 @@
+.round,
+.roundPrimary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.round {
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: rgb(255 255 255 / 0.75);
+}
+
+.roundPrimary,
+.primary {
+  border: 0;
+  background: var(--green);
+  color: var(--bg);
+  box-shadow: 0 0 12px 1px rgb(0 214 143 / 0.45);
+}
+
+.primary,
+.secondary,
+.danger {
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.primary:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+  cursor: default;
+}
+
+.secondary {
+  border: 1px solid var(--hairline);
+  background: transparent;
+}
+
+.danger {
+  border: 0;
+  background: var(--red);
+  color: var(--bg);
+  box-shadow: var(--red-glow);
+}

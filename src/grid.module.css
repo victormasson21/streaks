@@ -1,0 +1,154 @@
+.scroller {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.table {
+  display: grid;
+  column-gap: 6px;
+  row-gap: 2px;
+  min-width: min-content;
+  padding: 0 16px;
+}
+
+.row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  height: 40px;
+  position: relative;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: auto;
+  padding: 14px 0 18px;
+  background: var(--bg);
+  box-shadow: 16px 0 0 var(--bg), -16px 0 0 var(--bg);
+}
+
+.today {
+  border-radius: 999px;
+  background: var(--today-tint);
+}
+
+.today::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--today-outline);
+  pointer-events: none;
+}
+
+.day {
+  position: sticky;
+  left: 16px;
+  z-index: 1;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  background: var(--day-bg);
+  box-shadow:
+    -16px 0 0 var(--bg),
+    6px 0 0 var(--day-bg);
+  --day-bg: var(--bg);
+  font-family: "Roboto Mono", monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+.dayWeekend {
+  font-weight: 500;
+  color: var(--peach);
+}
+
+.dayToday {
+  font-weight: 500;
+  color: var(--mint);
+  --day-bg: color-mix(in srgb, var(--mint) 8%, var(--bg));
+  border-radius: 999px 0 0 999px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.count {
+  font-family: "Inter", sans-serif;
+  font-size: 26px;
+  line-height: 28px;
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--ring);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.today .dot {
+  width: 28px;
+  height: 28px;
+  border-color: rgb(120 248 222 / 0.8);
+}
+
+.dot[data-state="done"] {
+  border-color: var(--green);
+  background: var(--green);
+  box-shadow: var(--green-glow);
+}
+
+.dot[data-state="missed"] {
+  border-color: var(--red);
+  background: var(--red);
+  box-shadow: var(--red-glow);
+}
