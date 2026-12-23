@@ -4,7 +4,8 @@ import styles from "./grid.module.css"
 import { currentCount, visibleDays, type Streak, type StreaksData } from "./streaks"
 
 const DAY_COLUMN_WIDTH = "28px"
-const MIN_STREAK_WIDTH = "56px"
+const STREAK_WIDTH = "minmax(56px, 60px)"
+const FILLER_WIDTH = "minmax(0, 1fr)"
 const STATE_LABEL = { done: "done", missed: "missed", empty: "not logged" } as const
 
 type GridProps = {
@@ -33,7 +34,7 @@ export function Grid({ data, today, onCycle, onEdit }: GridProps): JSX.Element {
   }, [today])
 
   const columns: CSSProperties = {
-    gridTemplateColumns: `${DAY_COLUMN_WIDTH} repeat(${data.streaks.length}, minmax(${MIN_STREAK_WIDTH}, 1fr))`,
+    gridTemplateColumns: `${DAY_COLUMN_WIDTH} repeat(${data.streaks.length}, ${STREAK_WIDTH}) ${FILLER_WIDTH}`,
   }
 
   return (

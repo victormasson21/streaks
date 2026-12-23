@@ -33,6 +33,7 @@ The visual design and interaction brief is `docs/design/design-prompt.md`, with 
 | Export         | Web Share with the file when `navigator.canShare({ files })` allows it, else a file download.              | Claude  |
 | Fonts          | Bundled locally with `@fontsource` (Inter 200/600, Mulish 400/600, Roboto Mono 400/500, Latin subset).     | Claude  |
 | Scrolling      | One scroll container for both axes. Headers are `sticky` top, day numbers `sticky` left. Top bar outside. | Claude  |
+| Column width   | Columns are 56–60px wide and stack from the left, whatever their number. The today row still spans the full width. | Victor |
 | Future start   | Start date input has `max` = today. Imported future start dates are accepted; rows run from the earlier of the minimum start and today. | Claude |
 
 ## Platform (copied from `counters`)
